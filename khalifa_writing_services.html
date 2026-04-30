@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khalifa | Academic Writing & Research Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --deep: #1A2C3D;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --cream: #F5F0E8;
+    --off-white: #FAF8F4;
+    --text: #1A1A2E;
+    --muted: #6B7280;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(13,27,42,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+  }
+
+  .logo span { color: #fff; font-weight: 400; font-style: italic; }
+
+  nav ul {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  nav ul a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none; font-size: 0.88rem;
+    letter-spacing: 0.5px; font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold); color: var(--navy) !important;
+    padding: 0.5rem 1.2rem; border-radius: 4px;
+    font-weight: 600 !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 8rem 5% 5rem;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 65%),
+                radial-gradient(ellipse at 10% 80%, rgba(42,82,128,0.3) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 700px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.75rem; letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 900; line-height: 1.1;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+
+  .hero h1 em {
+    font-style: italic; color: var(--gold);
+    display: block;
+  }
+
+  .hero p {
+    font-size: 1.1rem; line-height: 1.8;
+    color: rgba(255,255,255,0.65);
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 0.85rem 2rem; border-radius: 4px;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; display: inline-block;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,168,76,0.3);
+  }
+
+  .btn-ghost {
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.85);
+    padding: 0.85rem 2rem; border-radius: 4px;
+    font-weight: 500; font-size: 0.95rem;
+    text-decoration: none; display: inline-block;
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .hero-stats {
+    display: flex; gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    animation: fadeUp 0.6s ease 0.4s both;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700;
+    color: var(--gold); display: block;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.8rem; color: rgba(255,255,255,0.5);
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-top: 0.3rem; display: block;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 5%; }
+
+  .section-tag {
+    font-size: 0.75rem; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--gold);
+    font-weight: 600; margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700; line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-size: 1.05rem; color: var(--muted);
+    line-height: 1.7; max-width: 560px;
+  }
+
+  /* ── OUTCOME STRIP ── */
+  .outcome {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 5rem 5%;
+  }
+
+  .outcome .section-title { color: white; max-width: 700px; margin: 0 auto 1.5rem; }
+  .outcome .section-sub { color: rgba(255,255,255,0.6); margin: 0 auto; text-align: center; max-width: 620px; }
+
+  /* ── SERVICES ── */
+  .services { background: var(--off-white); }
+
+  .services-header {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; align-items: end;
+    margin-bottom: 4rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--off-white);
+    padding: 2.5rem 2rem;
+    transition: background 0.25s;
+    cursor: default;
+  }
+
+  .service-card:hover { background: var(--cream); }
+
+  .service-icon {
+    font-size: 2rem; margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+
+  .service-card p {
+    font-size: 0.9rem; color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .service-check {
+    display: inline-block;
+    width: 20px; height: 20px;
+    background: var(--gold);
+    border-radius: 50%;
+    text-align: center; line-height: 20px;
+    font-size: 0.65rem; color: var(--navy);
+    margin-top: 1.2rem;
+  }
+
+  /* ── PRICING ── */
+  .pricing { background: var(--cream); }
+
+  .pricing-header { text-align: center; margin-bottom: 3.5rem; }
+  .pricing-header .section-sub { margin: 0 auto; text-align: center; }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px; margin: 0 auto;
+  }
+
+  .price-card {
+    background: white;
+    border-radius: 8px;
+    padding: 2.5rem 2rem;
+    border: 1.5px solid var(--border);
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .price-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: transparent;
+    transition: background 0.25s;
+  }
+
+  .price-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+  .price-card:hover::before { background: var(--gold); }
+
+  .price-card.featured {
+    background: var(--navy); color: white;
+    border-color: var(--gold);
+  }
+
+  .price-card.featured::before { background: var(--gold); }
+
+  .featured-badge {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--gold); color: var(--navy);
+    font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 0.3rem 0.7rem; border-radius: 2px;
+  }
+
+  .price-label {
+    font-size: 0.75rem; letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold); font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .price-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; margin-bottom: 0.3rem;
+  }
+
+  .price-card.featured h3 { color: white; }
+
+  .price-range {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--navy); margin: 1rem 0 0.3rem;
+  }
+
+  .price-card.featured .price-range { color: var(--gold); }
+
+  .price-note { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.2rem; }
+  .price-card.featured .price-note { color: rgba(255,255,255,0.5); }
+
+  .price-delivery {
+    font-size: 0.82rem;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .price-card.featured .price-delivery { border-color: rgba(201,168,76,0.3); color: rgba(255,255,255,0.6); }
+
+  /* ── TIMELINE ── */
+  .timeline { background: var(--off-white); }
+  .timeline-header { margin-bottom: 3.5rem; }
+
+  .timeline-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; position: relative;
+  }
+
+  .timeline-grid::before {
+    content: '';
+    position: absolute; top: 2.5rem; left: 12.5%; right: 12.5%;
+    height: 1px; background: var(--border);
+    z-index: 0;
+  }
+
+  .timeline-step { text-align: center; padding: 0 1.5rem; position: relative; }
+
+  .step-dot {
+    width: 48px; height: 48px;
+    background: var(--navy);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--gold);
+    position: relative; z-index: 1;
+  }
+
+  .timeline-step h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; margin-bottom: 0.5rem;
+  }
+
+  .timeline-step p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── WHO IT'S FOR ── */
+  .ideal { background: var(--cream); }
+
+  .ideal-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+  }
+
+  .ideal-list { list-style: none; }
+
+  .ideal-list li {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .ideal-list li:last-child { border-bottom: none; }
+
+  .check-icon {
+    width: 24px; height: 24px; flex-shrink: 0;
+    background: var(--gold); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; color: var(--navy); margin-top: 2px;
+  }
+
+  .ideal-list li p { font-size: 0.95rem; line-height: 1.6; color: var(--text); }
+  .ideal-list li p strong { display: block; margin-bottom: 0.15rem; }
+
+  .ideal-image {
+    background: var(--navy);
+    border-radius: 8px; padding: 3rem;
+    border: 1px solid var(--border);
+  }
+
+  .ideal-image h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; color: white;
+    margin-bottom: 1.5rem;
+  }
+
+  .not-list { list-style: none; }
+
+  .not-list li {
+    padding: 0.8rem 0;
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.55);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    display: flex; gap: 0.8rem; align-items: center;
+  }
+
+  .not-list li:last-child { border-bottom: none; }
+  .x-icon { color: #e74c3c; font-size: 0.9rem; flex-shrink: 0; }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+  }
+
+  .contact .section-title { color: white; }
+  .contact .section-sub { color: rgba(255,255,255,0.6); margin: 0 auto 3rem; text-align: center; }
+
+  .contact-form {
+    max-width: 540px; margin: 0 auto;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-field {
+    display: flex; flex-direction: column; gap: 0.4rem;
+  }
+
+  .form-field label {
+    font-size: 0.78rem; letter-spacing: 1px;
+    text-transform: uppercase; color: rgba(255,255,255,0.5);
+  }
+
+  .form-field input,
+  .form-field textarea,
+  .form-field select {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    padding: 0.8rem 1rem;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .form-field input::placeholder,
+  .form-field textarea::placeholder { color: rgba(255,255,255,0.3); }
+
+  .form-field input:focus,
+  .form-field textarea:focus,
+  .form-field select:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+
+  .form-field select option { background: var(--navy); }
+
+  .form-field textarea { resize: vertical; min-height: 120px; }
+
+  .submit-btn {
+    background: var(--gold); color: var(--navy);
+    padding: 1rem 2rem; border-radius: 4px;
+    font-weight: 700; font-size: 1rem;
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .submit-btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,168,76,0.3);
+  }
+
+  .success-msg {
+    display: none;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 1.2rem;
+    color: var(--gold);
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+    text-align: center;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #070E17;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 2rem 5%;
+    font-size: 0.82rem;
+  }
+
+  footer span { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    .services-header { grid-template-columns: 1fr; gap: 1.5rem; }
+    .timeline-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .timeline-grid::before { display: none; }
+    .ideal-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; }
+  }
+
+  @media (max-width: 480px) {
+    .timeline-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Khalifa <span>Writes</span></div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#about">Who It's For</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Academic Writing & Research Services</div>
+    <h1>
+      Struggling to Write
+      <em>Your University Project?</em>
+    </h1>
+    <p>
+      You don't have to figure it out alone. I help university students produce
+      well-researched, clearly written academic work they are genuinely proud to submit —
+      on time, every time.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Get a Free Quote →</a>
+      <a href="#services" class="btn-ghost">See What's Included</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Original Work</span>
+      </div>
+      <div>
+        <span class="stat-num">48h</span>
+        <span class="stat-label">Rush Available</span>
+      </div>
+      <div>
+        <span class="stat-num">1×</span>
+        <span class="stat-label">Free Revision</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOME -->
+<section class="outcome">
+  <div class="section-tag reveal">What You Walk Away With</div>
+  <h2 class="section-title reveal">From Blank Page to Submission-Ready — Without the Stress</h2>
+  <p class="section-sub reveal">
+    By working with me, you receive a well-structured, properly referenced, and clearly written
+    academic project that meets your university's standards and reflects your own ideas.
+    No more panic, no more guessing what your lecturer wants.
+  </p>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-tag reveal">What's Included</div>
+      <h2 class="section-title reveal">Everything You Need<br>In One Place</h2>
+    </div>
+    <p class="section-sub reveal">Every service is handled personally. No AI-generated filler, no copy-paste shortcuts — just focused, professional attention to your work.</p>
+  </div>
+
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <span class="service-icon">🎯</span>
+      <h3>Topic Guidance</h3>
+      <p>I help you narrow down and sharpen your research focus so your project has clear direction from the start.</p>
+      <div class="service-check">✓</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📚</span>
+      <h3>Literature Review</h3>
+      <p>Full review sourced from credible academic references, summarised and synthesised to support your argument.</p>
+      <div class="service-check">✓</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🗂️</span>
+      <h3>Project Structure</h3>
+      <p>Clear organisation — introduction, body, methodology, and conclusion — tailored to your assignment requirements.</p>
+      <div class="service-check">✓</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">✍️</span>
+      <h3>Original Written Content</h3>
+      <p>Well-written, plagiarism-free content tailored to your course level and your own ideas and perspective.</p>
+      <div class="service-check">✓</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📎</span>
+      <h3>Citations & References</h3>
+      <p>Proper in-text citations and a full reference list formatted in APA, Harvard, or Chicago style.</p>
+      <div class="service-check">✓</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔄</span>
+      <h3>Free Revision Round</h3>
+      <p>One full round of revisions is included at no extra cost. Your satisfaction matters more than a quick delivery.</p>
+      <div class="service-check">✓</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📄</span>
+      <h3>Clean Final Delivery</h3>
+      <p>Delivered as a polished Word or PDF document, formatted and ready to submit directly.</p>
+      <div class="service-check">✓</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">⚡</span>
+      <h3>Rush Delivery Option</h3>
+      <p>Tight deadline? Rush delivery is available for urgent projects. Reach out before ordering to confirm availability.</p>
+      <div class="service-check">✓</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-header">
+    <div class="section-tag reveal">Transparent Pricing</div>
+    <h2 class="section-title reveal">Invest in Work That Actually Gets Results</h2>
+    <p class="section-sub reveal">Prices reflect the time, research, and expertise that goes into every project. Compared to the cost of a failed module, this is one of the smartest investments you can make.</p>
+  </div>
+  <div class="pricing-grid reveal">
+
+    <div class="price-card">
+      <div class="price-label">Essay / Report</div>
+      <h3>Short Paper</h3>
+      <p style="font-size:0.82rem;color:var(--muted);margin-top:0.3rem;">1,000 – 2,500 words</p>
+      <div class="price-range">$30–$60</div>
+      <div class="price-note">Standard • 3–5 days</div>
+      <div class="price-delivery">⚡ Rush: $50–$90 • 24–48 hrs</div>
+    </div>
+
+    <div class="price-card featured">
+      <div class="featured-badge">Most Popular</div>
+      <div class="price-label">Research Project</div>
+      <h3>Full Project</h3>
+      <p style="font-size:0.82rem;color:rgba(255,255,255,0.4);margin-top:0.3rem;">3,000 – 6,000 words</p>
+      <div class="price-range">$80–$150</div>
+      <div class="price-note">Standard • 7–10 days</div>
+      <div class="price-delivery">⚡ Rush: $120–$200 • 3–5 days</div>
+    </div>
+
+    <div class="price-card">
+      <div class="price-label">Literature Review</div>
+      <h3>Lit Review Only</h3>
+      <p style="font-size:0.82rem;color:var(--muted);margin-top:0.3rem;">Standalone section</p>
+      <div class="price-range">$40–$70</div>
+      <div class="price-note">Standard • 3–5 days</div>
+      <div class="price-delivery">⚡ Rush: $60–$100 • 24–48 hrs</div>
+    </div>
+
+    <div class="price-card">
+      <div class="price-label">Editing</div>
+      <h3>Proofread & Edit</h3>
+      <p style="font-size:0.82rem;color:var(--muted);margin-top:0.3rem;">Per 1,000 words</p>
+      <div class="price-range">$10</div>
+      <div class="price-note">Standard • 1–2 days</div>
+      <div class="price-delivery">⚡ Rush: $18 • Same day</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="timeline" id="process">
+  <div class="timeline-header">
+    <div class="section-tag reveal">Simple Process</div>
+    <h2 class="section-title reveal">How It Works</h2>
+    <p class="section-sub reveal">Getting started takes less than 5 minutes. Here's exactly what happens after you reach out.</p>
+  </div>
+  <div class="timeline-grid reveal">
+    <div class="timeline-step">
+      <div class="step-dot">1</div>
+      <h4>Share Your Brief</h4>
+      <p>Send me your topic, word count, deadline, and any lecturer guidelines.</p>
+    </div>
+    <div class="timeline-step">
+      <div class="step-dot">2</div>
+      <h4>Get a Quote</h4>
+      <p>I respond within a few hours with a clear price and timeline — no pressure.</p>
+    </div>
+    <div class="timeline-step">
+      <div class="step-dot">3</div>
+      <h4>We Get to Work</h4>
+      <p>Once confirmed, I begin research and writing immediately.</p>
+    </div>
+    <div class="timeline-step">
+      <div class="step-dot">4</div>
+      <h4>Review & Submit</h4>
+      <p>You receive your clean draft, review it, request changes, and submit with confidence.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section class="ideal" id="about">
+  <div class="ideal-grid">
+    <div>
+      <div class="section-tag reveal">Ideal For</div>
+      <h2 class="section-title reveal">Is This Service Right For You?</h2>
+      <ul class="ideal-list reveal">
+        <li>
+          <div class="check-icon">✓</div>
+          <p><strong>University students with a project or paper due</strong>Undergraduate or postgraduate, any discipline or department.</p>
+        </li>
+        <li>
+          <div class="check-icon">✓</div>
+          <p><strong>Students who understand their topic but struggle to write</strong>You have the ideas — I help you express them clearly and professionally.</p>
+        </li>
+        <li>
+          <div class="check-icon">✓</div>
+          <p><strong>Non-native English speakers</strong>Get your work sounding polished and academic without losing your voice.</p>
+        </li>
+        <li>
+          <div class="check-icon">✓</div>
+          <p><strong>Students on a tight deadline</strong>Rush delivery available. Fast, reliable, and high quality.</p>
+        </li>
+        <li>
+          <div class="check-icon">✓</div>
+          <p><strong>Anyone who wants a strong first draft to build from</strong>Use my work as a foundation — review, learn, and make it your own.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="ideal-image reveal">
+      <h3>This Service Is NOT For:</h3>
+      <ul class="not-list">
+        <li><span class="x-icon">✗</span> Students who want to submit work with zero personal involvement</li>
+        <li><span class="x-icon">✗</span> Anyone unwilling to review and personalise the delivered work</li>
+        <li><span class="x-icon">✗</span> Those looking for instant, low-quality content with no care put into it</li>
+      </ul>
+      <div style="margin-top:2rem;padding-top:2rem;border-top:1px solid rgba(201,168,76,0.2);">
+        <p style="color:rgba(255,255,255,0.6);font-size:0.88rem;line-height:1.7;">
+          I encourage every student to engage with their work — read it, understand it, and make it genuinely theirs. My role is to support your academic journey, not replace it.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-tag reveal">Get in Touch</div>
+  <h2 class="section-title reveal">Ready to Get Started?</h2>
+  <p class="section-sub reveal">Fill out the form below and I'll get back to you within a few hours with a quote and a clear plan. No pressure, no commitment — just an honest conversation.</p>
+
+  <form class="contact-form reveal" id="contactForm">
+    <div class="form-row">
+      <div class="form-field">
+        <label>Your Name</label>
+        <input type="text" placeholder="e.g. Ahmed" required>
+      </div>
+      <div class="form-field">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@university.edu" required>
+      </div>
+    </div>
+    <div class="form-field">
+      <label>Service Type</label>
+      <select required>
+        <option value="" disabled selected>Select a service...</option>
+        <option>Short Essay / Report (1,000–2,500 words)</option>
+        <option>Full Research Project (3,000–6,000 words)</option>
+        <option>Literature Review Only</option>
+        <option>Proofreading & Editing</option>
+        <option>Not sure — I need advice</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <div class="form-field">
+        <label>Word Count (approx.)</label>
+        <input type="text" placeholder="e.g. 3,000 words">
+      </div>
+      <div class="form-field">
+        <label>Deadline</label>
+        <input type="date" required>
+      </div>
+    </div>
+    <div class="form-field">
+      <label>Tell Me About Your Project</label>
+      <textarea placeholder="Share your topic, subject area, assignment brief, or any specific requirements from your lecturer..."></textarea>
+    </div>
+    <button type="submit" class="submit-btn">Send My Request →</button>
+    <div class="success-msg" id="successMsg">
+      ✓ &nbsp; Thank you! I'll review your request and get back to you within a few hours.
+    </div>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Khalifa Writes</span> · Academic Writing & Research Services · All Rights Reserved</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav background on scroll
+  const navEl = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    navEl.style.boxShadow = window.scrollY > 40 ? '0 4px 30px rgba(0,0,0,0.3)' : '';
+  });
+
+  // Form submit
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    document.getElementById('successMsg').style.display = 'block';
+    this.querySelector('.submit-btn').textContent = 'Message Sent ✓';
+    this.querySelector('.submit-btn').style.background = '#27ae60';
+    this.querySelector('.submit-btn').style.color = 'white';
+  });
+</script>
+
+</body>
+</html>
